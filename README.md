@@ -48,4 +48,5 @@ Then open <http://localhost:3000> in your browser.
 2. /about – Short info about the team and project
 3. /contact – Team contact information (emails, GitHub links)
 
-(Claude Sonnet 5.5 was used to write install and run instructions)
+## AI Usage
+- Claude Sonnet 5.5 was used to write install and run instructions
