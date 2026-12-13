@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path')
 
 // function for all URL paths
-function sendPage(res, fileName, statusCode = 200) {
-    const filePath = path.join(__dirname, 'views', fileName);
+function sendPage(res, fileName, statusCode = 200, folder = 'views', contentType = 'text/html') {
+    const filePath = path.join(__dirname, folder, fileName);
 
     fs.readFile(filePath, (err, data) => {
         if (err) {
@@ -13,7 +13,7 @@ function sendPage(res, fileName, statusCode = 200) {
             res.end('Server Error');
             return;
         }
-        res.writeHead(statusCode, { 'Content-Type': 'text/html' });
+        res.writeHead(statusCode, { 'Content-Type': contentType });
         res.end(data);
     });
 }
@@ -30,6 +30,8 @@ const server = http.createServer((req, res) => {
         sendPage(res, 'about.html');
     } else if (url == "/contact") {
         sendPage(res, 'contact.html');
+    } else if (url == "/style.css") {
+        sendPage(res, 'style.css', 200, 'public', 'text/css');
     } else {
         sendPage(res, '404.html', 404);
     }
